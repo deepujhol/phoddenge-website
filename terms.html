@@ -2,255 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Terms of Use — Phod Denge</title>
-<meta name="description" content="Terms of Use for Phod Denge NEET 2026 app."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Terms of Use | Phod Denge</title>
+<meta name="description" content="The terms for using phoddenge.com, Class 9 Pro and the NEET app, published by Maya Analytics."/>
+<meta name="theme-color" content="#0A1730"/>
+<link rel="icon" type="image/png" href="assets/phoddenge-icon.png"/>
 <style>
-:root {
-  --purple: #8B5CF6;
-  --purple-light: #C4B5FD;
-  --amber: #F59E0B;
-  --green: #10B981;
-  --bg: #0C0A14;
-  --bg2: #13111F;
-  --card: rgba(255,255,255,0.05);
-  --border: rgba(255,255,255,0.09);
-  --text: #F5F3FF;
-  --muted: #6B7280;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Plus Jakarta Sans',sans-serif;
-  overflow-x:hidden;
-}
-body::before{
-  content:'';
-  position:fixed;top:0;left:0;right:0;bottom:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events:none;z-index:0;opacity:0.4;
-}
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:16px 24px;
-  display:flex;justify-content:space-between;align-items:center;
-  background:rgba(6,4,15,0.8);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-}
-.nav-logo{
-  font-family:'Space Grotesk',sans-serif;
-  font-weight:900;font-size:20px;
-  color:var(--text);
-  text-decoration:none;
-  display:flex;align-items:center;gap:8px;
-}
-.nav-logo span{color:var(--amber);}
-.nav-back{
-  background:transparent;
-  color:var(--purple-light);
-  border:1px solid rgba(139,92,246,0.3);
-  border-radius:50px;
-  padding:8px 18px;font-size:13px;font-weight:600;
-  cursor:pointer;text-decoration:none;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  transition:all 0.15s;
-}
-.nav-back:hover{background:rgba(139,92,246,0.1);}
-.container{
-  max-width:760px;
-  margin:0 auto;
-  padding:120px 24px 80px;
-  position:relative;
-  z-index:1;
-}
-.page-tag{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(139,92,246,0.1);
-  border:1px solid rgba(139,92,246,0.3);
-  border-radius:50px;padding:6px 14px;
-  font-size:11px;font-weight:700;color:var(--purple-light);
-  letter-spacing:1.5px;text-transform:uppercase;
-  margin-bottom:20px;
-}
-h1{
-  font-family:'Space Grotesk',sans-serif;
-  font-weight:700;font-size:clamp(32px,5vw,52px);
-  line-height:1.1;
-  margin-bottom:12px;
-}
-h1 span{color:var(--purple-light);}
-.updated{
-  font-size:13px;color:var(--muted);
-  margin-bottom:48px;
-}
-.section{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:24px;
-  margin-bottom:16px;
-}
-.section h2{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:15px;font-weight:700;
-  color:var(--text);
-  margin-bottom:12px;
-  display:flex;align-items:center;gap:10px;
-}
-.section h2 .num{
-  width:26px;height:26px;
-  background:rgba(139,92,246,0.15);
-  border:1px solid rgba(139,92,246,0.3);
-  border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:800;color:var(--purple-light);
-  flex-shrink:0;
-}
-.section p, .section li{
-  font-size:13px;color:var(--muted);line-height:1.8;
-}
-.section ul{
-  padding-left:16px;
-  display:flex;flex-direction:column;gap:6px;
-  margin-top:8px;
-}
-.section li{list-style:disc;}
-.highlight{
-  background:rgba(139,92,246,0.06);
-  border:1px solid rgba(139,92,246,0.2);
-  border-radius:16px;
-  padding:20px 24px;
-  margin-bottom:16px;
-  text-align:center;
-}
-.highlight p{font-size:13px;color:var(--muted);line-height:1.8;}
-.highlight a{color:var(--purple-light);text-decoration:none;font-weight:700;}
-footer{
-  text-align:center;
-  padding:40px 24px;
-  border-top:1px solid var(--border);
-  position:relative;z-index:1;
-}
-.footer-brand{
-  font-family:'Space Grotesk',sans-serif;
-  font-weight:900;font-size:18px;
-}
-.footer-brand span{color:var(--amber);}
+@font-face { font-family: 'Bricolage Grotesque'; src: url('assets/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('assets/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --navy: #0A1730; --navy-2: #14264D; --gold: #F4C542; --cream: #F5F1E6; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { background: var(--navy); color: var(--cream); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.65; }
+a { color: var(--gold); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 22px 60px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 26px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cream); font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 20px; white-space: nowrap; }
+.brand img { width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--cream); }
+.top nav { display: flex; gap: 6px 18px; flex-wrap: wrap; justify-content: flex-end; font-size: 15px; font-weight: 600; }
+.top nav a { color: var(--cream); }
+h1 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: clamp(36px, 7vw, 56px); line-height: 1.02; letter-spacing: -.015em; }
+.when { margin: 12px 0 18px; font-weight: 600; opacity: .85; }
+.lead { background: var(--navy-2); border: 2px solid rgba(245,241,230,.28); border-radius: 18px; padding: 18px 20px; margin-bottom: 8px; }
+.lead p + p { margin-top: 10px; }
+.toc { margin: 22px 0 6px; padding-left: 22px; columns: 2; column-gap: 30px; font-weight: 600; }
+.toc li { margin-bottom: 4px; break-inside: avoid; }
+.toc a { color: var(--cream); }
+h2 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 25px; line-height: 1.2; margin: 38px 0 10px; padding-top: 6px; }
+h3 { font-size: 17.5px; font-weight: 800; margin: 18px 0 4px; color: var(--gold); }
+p + p { margin-top: 10px; }
+ul.b { margin: 8px 0 4px 22px; }
+ul.b li { margin-bottom: 6px; }
+footer { margin-top: 46px; padding-top: 22px; border-top: 1.5px solid rgba(245,241,230,.18); font-size: 14.5px; opacity: .85; }
+@media (max-width: 620px) { .toc { columns: 1; } }
 </style>
 </head>
 <body>
-
-<nav>
-  <a href="https://phoddenge.com" class="nav-logo">Phod <span>Denge</span> 🔥</a>
-  <a href="https://phoddenge.com" class="nav-back">← Back to Home</a>
-</nav>
-
-<div class="container">
-  <div class="page-tag">Legal</div>
-  <h1>Terms of <span>Use</span></h1>
-  <p class="updated">Last updated: April 2026 &nbsp;·&nbsp; Effective for NEET 2026 Phod Denge app (com.phoddenge.neet)</p>
-  <p style="margin:14px 0 4px;padding:12px 14px;border:1px solid rgba(245,158,11,.5);border-radius:10px;font-size:14.5px;line-height:1.55;">Note added December 2026: this page covers the <strong>NEET app</strong> only. Class 9 Pro has its own Terms of Use at <a href="https://class9pro.phoddenge.com/?page=terms" style="color:inherit;font-weight:700;">class9pro.phoddenge.com</a>. Phod Denge is the education brand of Maya Analytics.</p>
-
-  <div class="section">
-    <h2><span class="num">1</span> Acceptance of Terms</h2>
-    <p>By downloading, installing, or using the Phod Denge app or website (phoddenge.com), you agree to be bound by these Terms of Use. If you do not agree, please do not use our services. These terms apply to all users including students, parents, and educators.</p>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><img src="assets/phoddenge-icon.png" alt="" width="38" height="38"/>Phod Denge</a>
+    <nav aria-label="Pages"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
   </div>
-
-  <div class="section">
-    <h2><span class="num">2</span> Description of Service</h2>
-    <p>Phod Denge provides a NEET exam preparation platform including:</p>
-    <ul>
-      <li>16,000+ practice questions and 38 years of PYQs (Physics, Chemistry, Biology)</li>
-      <li>AI-weighted predicted mock tests with NTA-style OMR interface</li>
-      <li>Chapter summaries, flashcards, and rank predictor</li>
-      <li>MindSpace wellness tools (affirmations, breathing, mood check-in)</li>
-      <li>Analytics and subject-wise performance tracking</li>
-    </ul>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">3</span> Eligibility</h2>
-    <p>The app is intended for students preparing for NEET (UG) examinations, primarily aged 16 and above. Users under 18 should have parental consent before using the platform. By using the app, you confirm that you meet these eligibility requirements.</p>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">4</span> User Account</h2>
-    <ul>
-      <li>You must create an account via Google Sign-In or phone OTP to access the full app</li>
-      <li>You are responsible for maintaining the security of your account</li>
-      <li>You must not share your account with others or use another person's account</li>
-      <li>We reserve the right to suspend accounts that violate these terms</li>
-    </ul>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">5</span> Acceptable Use</h2>
-    <p>You agree not to:</p>
-    <ul>
-      <li>Copy, reproduce, or redistribute any content from the app without written permission</li>
-      <li>Attempt to reverse-engineer, decompile, or extract the question database</li>
-      <li>Use automated tools, bots, or scrapers to access the platform</li>
-      <li>Upload or transmit any malicious code or harmful content</li>
-      <li>Use the platform for any unlawful or fraudulent purpose</li>
-    </ul>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">6</span> Intellectual Property</h2>
-    <p>All content on Phod Denge — including questions, explanations, summaries, flashcards, UI design, and branding — is the intellectual property of Phod Denge / Maya Analytics. PYQ content is sourced from NTA official papers and used for educational purposes. Unauthorised reproduction or commercial use is strictly prohibited.</p>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">7</span> Payments & Subscriptions</h2>
-    <ul>
-      <li>The app offers a free tier and a paid subscription (₹249/month)</li>
-      <li>Payments are processed securely via Razorpay</li>
-      <li>Subscriptions auto-renew unless cancelled before the renewal date</li>
-      <li>Refunds are at our discretion; contact us within 7 days of payment for disputes</li>
-      <li>We reserve the right to change pricing with 30 days notice</li>
-    </ul>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">8</span> Disclaimer of Warranties</h2>
-    <p>Phod Denge is provided "as is" without warranties of any kind. We do not guarantee that the app will be error-free, uninterrupted, or that the content will be 100% accurate at all times. The rank predictor and performance analytics are estimates and should not be solely relied upon for academic decisions.</p>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">9</span> Limitation of Liability</h2>
-    <p>To the maximum extent permitted by applicable law, Phod Denge shall not be liable for any indirect, incidental, or consequential damages arising from the use or inability to use the service. Our total liability shall not exceed the amount paid by you in the 3 months preceding the claim.</p>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">10</span> Termination</h2>
-    <p>We reserve the right to suspend or terminate your access to the platform at any time if you violate these terms. You may also delete your account at any time by contacting us. Upon termination, your right to use the service ceases immediately.</p>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">11</span> Governing Law</h2>
-    <p>These Terms are governed by the laws of India. Any disputes arising from these terms shall be subject to the exclusive jurisdiction of the courts of Mumbai, Maharashtra.</p>
-  </div>
-
-  <div class="section">
-    <h2><span class="num">12</span> Changes to Terms</h2>
-    <p>We reserve the right to update these Terms at any time. We will notify users of significant changes via in-app notification or email. Continued use of the platform after changes constitutes acceptance of the revised terms.</p>
-  </div>
-
-  <div class="highlight">
-    <p>Questions about these terms? Contact us at <a href="mailto:phoddenge.team@gmail.com">phoddenge.team@gmail.com</a><br/>
-    <span style="font-size:11px;opacity:0.6;">© 2026 Phod Denge · Mumbai, India · All rights reserved.</span></p>
-  </div>
+  <h1>Terms of Use</h1>
+  <p class="when">In force from 12 December 2026. Published by Maya Analytics, Mumbai, Maharashtra, India.</p>
+  <div class="lead"><p>The short version: our apps are free to use for your own study. Play fair, do not copy the content, and remember that scores and predictions are study aids, not promises.</p></div>
+  <ol class="toc"><li><a href="#s1">Agreeing to these terms</a></li><li><a href="#s2">Who can use the apps</a></li><li><a href="#s3">Your account</a></li><li><a href="#s4">What the apps cost</a></li><li><a href="#s5">Using the apps fairly</a></li><li><a href="#s6">Our content</a></li><li><a href="#s7">No connection with boards or exam bodies</a></li><li><a href="#s8">Accuracy</a></li><li><a href="#s9">Wellness content</a></li><li><a href="#s10">Our responsibility to you</a></li><li><a href="#s11">Changes and closing down</a></li><li><a href="#s12">Law and disputes</a></li><li><a href="#s13">Grievance Officer and contact</a></li></ol>
+  <h2 id="s1">1. Agreeing to these terms</h2>
+  <p>These terms apply to this website (phoddenge.com) and to the study apps published under the Phod Denge brand by Maya Analytics, Mumbai, Maharashtra, India ("we", "us"): Class 9 Pro and the NEET app. By using them you agree to these terms. If you do not agree, please do not use them.</p>
+  <p>Class 9 Pro also has its own Terms of Use inside the app and at <a href="https://class9pro.phoddenge.com/?page=terms">class9pro.phoddenge.com/?page=terms</a>. For Class 9 Pro, if anything here differs from those terms, those terms apply.</p>
+  <h2 id="s2">2. Who can use the apps</h2>
+  <p>The apps are made for school and exam students. If you are under 18, use them only with the permission of your parent or guardian, who agrees to these terms on your behalf.</p>
+  <h2 id="s3">3. Your account</h2>
+  <ul class="b"><li>You sign in with a Google account. Keep it secure, and do not use someone else's account.</li><li>One person, one account. Do not create accounts to gain rewards or leaderboard places unfairly.</li><li>You can delete your account at any time. See the Privacy Policy for how.</li></ul>
+  <h2 id="s4">4. What the apps cost</h2>
+  <p>Class 9 Pro is free and has no advertisements. The NEET app is free at present, and nothing is sold inside either app.</p>
+  <p>If we introduce paid plans, we will publish the price, what you get, and the cancellation and refund terms on this page before any payment is taken. Nothing you use for free today will be charged for without your clear agreement.</p>
+  <h2 id="s5">5. Using the apps fairly</h2>
+  <p>You agree not to:</p>
+  <ul class="b"><li>copy, republish or sell the questions, explanations, flashcards, pictures or other content;</li><li>extract the question bank, or use bots, scripts or scrapers;</li><li>cheat in duels or on leaderboards, or interfere with other students;</li><li>attempt to break, overload or reverse-engineer the apps;</li><li>write abusive, unlawful or misleading text in display names or reports;</li><li>use the apps for anything unlawful.</li></ul>
+  <p>We may limit or close an account that breaks these rules.</p>
+  <h2 id="s6">6. Our content</h2>
+  <p>The questions, explanations, summaries, flashcards, pictures, characters, designs, names and logos in our apps and on this website belong to Maya Analytics or are used with permission, and are protected by law. You may use them for your own study. Any other use needs our written permission.</p>
+  <p>Past examination questions are reproduced for educational use; the examinations and their names belong to the bodies that conduct them.</p>
+  <h2 id="s7">7. No connection with boards or exam bodies</h2>
+  <p>Phod Denge and Maya Analytics are independent. Our apps are not affiliated with, endorsed by or connected to CBSE, NCERT, NTA or any government body. Syllabus, exam dates and rules are decided by those bodies; always check their official notices.</p>
+  <h2 id="s8">8. Accuracy</h2>
+  <p>We work hard to make the content correct, and students can report mistakes inside the apps. Even so, the apps are provided as they are, and we cannot promise that every question, answer or explanation is free of error or matches the latest syllabus.</p>
+  <p>Scores, levels, predictions and rank estimates are study aids. They are not a promise of any examination result and should not be the only basis for an academic decision.</p>
+  <h2 id="s9">9. Wellness content</h2>
+  <p>Breathing exercises, mood check-ins and similar features are for general wellbeing. They are not medical advice or treatment. If you are in distress, please speak to a trusted adult or call a helpline such as Tele-MANAS on 14416.</p>
+  <h2 id="s10">10. Our responsibility to you</h2>
+  <p>To the extent the law allows, Maya Analytics is not liable for indirect or consequential loss arising from use of the apps or this website, or from their being unavailable. Nothing in these terms takes away rights that the law gives you as a consumer and that cannot be excluded.</p>
+  <h2 id="s11">11. Changes and closing down</h2>
+  <p>We may add, change or remove features, and we may update these terms; when we do, we change the date at the top. If we plan to close an app, we will say so in the app beforehand where we reasonably can.</p>
+  <h2 id="s12">12. Law and disputes</h2>
+  <p>These terms are governed by the laws of India. Courts in Mumbai, Maharashtra have jurisdiction, subject to any right you have under consumer law to approach a forum elsewhere.</p>
+  <h2 id="s13">13. Grievance Officer and contact</h2>
+  <p>For any question, request or complaint about your information or about our apps, write to:</p>
+  <ul class="b"><li>Grievance Officer, Maya Analytics</li><li>Mumbai, Maharashtra, India</li><li>Email: <a href="mailto:phoddenge.team@gmail.com">phoddenge.team@gmail.com</a></li></ul>
+  <p>We acknowledge every complaint within 48 hours and aim to resolve it within 30 days. Please write from the email address of your account, or tell us which account you mean, so that we can find it.</p>
+  <footer>© 2026 Maya Analytics. Phod Denge is independent and is not affiliated with CBSE, NCERT, NTA or any government body.</footer>
 </div>
-
-<footer>
-  <div class="footer-brand">Phod <span>Denge</span> 🔥</div>
-  <p style="font-size:12px;color:var(--muted);margin-top:10px;">© 2026 Phod Denge · phoddenge.com</p>
-</footer>
-
 </body>
 </html>
