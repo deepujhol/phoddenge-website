@@ -3,1238 +3,217 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>NEET Phod Denge — Free Exam Prep</title>
-<meta name="description" content="Free NEET exam prep app. 16,000+ questions, 38 year PYQs, AI mock tests, rank predictor and MindSpace wellness. 100% free for all aspirants."/>
-<meta property="og:title" content="Phod Denge — Free NEET App"/>
-<meta property="og:description" content="16,000+ questions. 38 year PYQs. Mental wellness. 100% free."/>
+<title>Phod Denge: study apps by Maya Analytics</title>
+<meta name="description" content="Phod Denge is the education brand of Maya Analytics. Class 9 Pro for Class 9 Science is live. The NEET app is being rebuilt for 2027."/>
+<meta property="og:title" content="Phod Denge: study apps by Maya Analytics"/>
+<meta property="og:description" content="Class 9 Pro for Class 9 Science is live. The NEET app is being rebuilt for 2027."/>
 <meta property="og:url" content="https://phoddenge.com"/>
-<link rel="icon" type="image/png" href="logo.png"/>
+<meta property="og:image" content="https://phoddenge.com/logo.png"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="theme-color" content="#0A1730"/>
+<link rel="icon" type="image/png" href="assets/phoddenge-icon.png"/>
 <link rel="apple-touch-icon" href="logo.png"/>
-<meta property="og:image" content="https://phoddenge.com/feature_graphic_navy_FINAL.png"/>
-<meta property="og:image:width" content="1024"/>
-<meta property="og:image:height" content="500"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://phoddenge.com/feature_graphic_navy_FINAL.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin/>
 <style>
+/* Phod Denge home page — the window to Maya Analytics' study apps.
+   One file, no trackers, fonts served from this site.
+   Look: the Class 9 Pro "sticker" style (navy ground, gold, cream ink,
+   thick outlines, hard offset shadows). NEET keeps its own violet. */
+@font-face { font-family: 'Bricolage Grotesque'; src: url('assets/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('assets/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
 :root {
-  --purple: #8B5CF6;
-  --purple-light: #C4B5FD;
-  --amber: #F59E0B;
-  --amber-light: #FCD34D;
-  --green: #10B981;
-  --bg: #0C0A14;
-  --bg2: #13111F;
-  --card: rgba(255,255,255,0.05);
-  --border: rgba(255,255,255,0.09);
-  --text: #F5F3FF;
-  --muted: #6B7280;
+  --navy: #0A1730;      /* the ground */
+  --navy-2: #14264D;    /* raised panels */
+  --gold: #F4C542;      /* Class 9 Pro, and every main action */
+  --cream: #F5F1E6;     /* ink on navy */
+  --violet: #6D4AE8;    /* NEET */
+  --ink: #111111;       /* ink on gold */
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--navy);
+  background-image: radial-gradient(rgba(245, 241, 230, .07) 1.2px, transparent 1.3px);
+  background-size: 26px 26px;
+  color: var(--cream);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
 
-/* ── LIGHT MODE ── */
-body.light-mode {
-  --purple: #6D28D9;
-  --purple-light: #8B5CF6;
-  --amber: #D97706;
-  --amber-light: #F59E0B;
-  --green: #059669;
-  --bg: #F8F7FF;
-  --bg2: #EEF2FF;
-  --card: rgba(255,255,255,0.95);
-  --border: rgba(109,40,217,0.12);
-  --text: #1F1535;
-  --muted: #4B5563;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Plus Jakarta Sans',sans-serif;
-  overflow-x:hidden;
-}
+/* top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 8px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .01em; }
+.brand img { width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--cream); }
+.maker { font-size: 14px; font-weight: 600; opacity: .85; text-align: right; }
 
-/* ── NOISE TEXTURE ── */
-body::before{
-  content:'';
-  position:fixed;top:0;left:0;right:0;bottom:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events:none;z-index:0;opacity:0.4;
-}
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px; padding: 34px 0 30px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(46px, 9.2vw, 104px); line-height: .96; letter-spacing: -.02em; }
+.hero h1 span { display: block; }
+.hero h1 .l2 { color: var(--gold); }
+.hero p { max-width: 34em; margin-top: 20px; font-size: clamp(17px, 2.1vw, 20px); font-weight: 500; }
+.hero img { width: clamp(120px, 21vw, 230px); height: auto; display: block; margin-bottom: -6px; order: 2; }
+.pop { animation: pop .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+.pop.l2 { animation-delay: .12s; }
+@keyframes pop { from { transform: translateY(18px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* ── NAV ── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:16px 24px;
-  display:flex;justify-content:space-between;align-items:center;
-  background:rgba(6,4,15,0.8);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-}
-.nav-logo{
-  font-family:'Space Grotesk',sans-serif;
-  font-weight:900;font-size:20px;
-  color:var(--text);
-  text-decoration:none;
-  display:flex;align-items:center;gap:8px;
-}
-.nav-logo span{color:var(--amber);}
-.nav-cta{
-  background:var(--purple);
-  color:#fff;
-  border:none;border-radius:50px;
-  padding:10px 20px;font-size:13px;font-weight:600;
-  cursor:pointer;text-decoration:none;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  transition:transform 0.15s, box-shadow 0.15s;
-}
-.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,58,237,0.4);}
+/* the two apps */
+h2 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 4vw, 36px); line-height: 1.1; margin-bottom: 20px; }
+.apps { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: start; padding-bottom: 14px; }
+.app { position: relative; border: 3px solid var(--cream); border-radius: 26px; padding: 26px 24px 24px; box-shadow: 8px 8px 0 var(--cream); }
+.app.c9 { background: var(--gold); color: var(--ink); transform: rotate(-1deg); }
+.app.neet { background: var(--violet); color: #fff; transform: rotate(.8deg); margin-top: 26px; }
+.app header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.app header img { width: 64px; height: 64px; border-radius: 16px; border: 2.5px solid currentColor; background: #fff; }
+.app h3 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.4vw, 42px); line-height: 1; }
+.state { display: inline-block; margin-top: 7px; padding: 3px 11px; border-radius: 999px; border: 2px solid currentColor; font-size: 13.5px; font-weight: 700; }
+.app.c9 .state { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+.app p { font-size: 17px; font-weight: 500; }
+.app ul { list-style: none; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.app li { padding: 5px 11px; border-radius: 999px; border: 2px solid currentColor; font-size: 14.5px; font-weight: 700; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 24px; border-radius: 15px; font-family: var(--body); font-size: 18px; font-weight: 800; text-decoration: none; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.app.c9 .btn { background: var(--navy); color: var(--cream); }
+.app.neet .btn { background: #fff; color: var(--ink); }
+.soon { display: inline-flex; align-items: center; gap: 9px; min-height: 54px; padding: 0 16px; border-radius: 15px; border: 2.5px dashed currentColor; font-size: 15.5px; font-weight: 700; }
+.soon svg { width: 22px; height: 22px; flex: none; }
+.fine { margin-top: 14px; font-size: 14.5px; font-weight: 600; opacity: .85; }
 
-/* ── HERO ── */
-.hero{
-  min-height:100vh;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;
-  padding:120px 24px 80px;
-  position:relative;
-  overflow:hidden;
-}
-.hero-glow{
-  position:absolute;
-  width:600px;height:600px;
-  border-radius:50%;
-  background:radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
-  top:50%;left:50%;transform:translate(-50%,-50%);
-  pointer-events:none;
-}
-.hero-glow2{
-  position:absolute;
-  width:400px;height:400px;
-  border-radius:50%;
-  background:radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
-  top:30%;right:10%;
-  pointer-events:none;
-}
-.exam-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(245,158,11,0.1);
-  border:1px solid rgba(245,158,11,0.3);
-  border-radius:50px;padding:8px 16px;
-  font-size:12px;font-weight:600;color:var(--amber);
-  margin-bottom:28px;
-  animation:fadeUp 0.6s ease both;
-}
-.exam-badge .dot{
-  width:6px;height:6px;border-radius:50%;
-  background:var(--amber);
-  animation:pulse 1.5s infinite;
-}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+/* quieter sections */
+.quiet { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 56px 0 10px; }
+.panel { background: var(--navy-2); border: 2px solid rgba(245, 241, 230, .28); border-radius: 20px; padding: 22px; }
+.panel h2 { font-size: 24px; margin-bottom: 10px; }
+.panel p + p { margin-top: 10px; }
+.lines { list-style: none; margin-top: 12px; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1.5px solid rgba(245, 241, 230, .18); font-weight: 600; }
+.lines a { font-weight: 800; color: var(--gold); text-decoration: none; white-space: nowrap; }
+.lines a:hover { text-decoration: underline; }
 
-h1{
-  font-family:'Space Grotesk',sans-serif;
-  font-weight:700;
-  font-size:clamp(40px, 7vw, 80px);
-  line-height:1;
-  letter-spacing:-1px;
-  margin-bottom:16px;
-  animation:fadeUp 0.6s 0.1s ease both;
-}
-h1 .fire{color:var(--amber);}
-h1 .accent{
-  -webkit-text-stroke:2px var(--purple-light);
-  color:transparent;
-}
-.hero-sub{
-  font-size:clamp(16px,2.5vw,20px);
-  color:var(--muted);
-  max-width:520px;
-  line-height:1.6;
-  margin-bottom:40px;
-  animation:fadeUp 0.6s 0.2s ease both;
-}
-.hero-sub strong{color:var(--text);}
+footer { margin-top: 46px; padding: 26px 0 40px; border-top: 1.5px solid rgba(245, 241, 230, .18); font-size: 14.5px; }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
 
-.cta-group{
-  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
-  animation:fadeUp 0.6s 0.3s ease both;
+@media (max-width: 760px) {
+  .hero { display: block; padding-top: 18px; }
+  .hero::after { content: ''; display: block; clear: both; }
+  .hero img { float: right; width: 108px; margin: 2px -4px 4px 8px; }
+  .hero h1 { font-size: clamp(38px, 11.4vw, 64px); }
+  .brand { white-space: nowrap; }
+  .apps, .quiet { grid-template-columns: 1fr; }
+  .app.neet { margin-top: 0; }
+  .app.c9, .app.neet { transform: none; }
+  .btn { width: 100%; }
+  .maker { font-size: 13px; max-width: 9.5em; }
 }
-.btn-primary{
-  background:var(--purple);color:#fff;
-  border:none;border-radius:14px;
-  padding:16px 28px;font-size:15px;font-weight:600;
-  cursor:pointer;text-decoration:none;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  display:flex;align-items:center;gap:8px;
-  transition:transform 0.15s, box-shadow 0.15s;
-  box-shadow:0 0 0 1px rgba(124,58,237,0.5), 0 8px 32px rgba(124,58,237,0.3);
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(124,58,237,0.8),0 12px 40px rgba(124,58,237,0.4);}
-.btn-secondary{
-  background:var(--card);color:var(--muted);
-  border:1px solid var(--border);border-radius:14px;
-  padding:16px 28px;font-size:15px;font-weight:600;
-  cursor:pointer;text-decoration:none;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  display:flex;align-items:center;gap:8px;
-  transition:all 0.15s;
-}
-.btn-secondary:hover{background:rgba(255,255,255,0.1);color:var(--text);}
-
-.hero-note{
-  margin-top:20px;
-  font-size:12px;color:var(--muted);
-  animation:fadeUp 0.6s 0.4s ease both;
-}
-
-/* ── STATS BAR ── */
-.stats-bar{
-  display:flex;justify-content:center;gap:0;
-  flex-wrap:wrap;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  background:var(--bg2);
-  padding:0;
-  overflow:hidden;
-}
-.stat-item{
-  flex:1;min-width:120px;
-  padding:24px 20px;
-  text-align:center;
-  border-right:1px solid var(--border);
-  position:relative;
-}
-.stat-item:last-child{border-right:none;}
-.stat-val{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:28px;font-weight:900;
-  color:var(--amber);
-  line-height:1;margin-bottom:4px;
-}
-.stat-label{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0.5px;text-transform:uppercase;}
-
-/* ── SECTIONS ── */
-section{padding:80px 24px;max-width:1100px;margin:0 auto;}
-
-.section-tag{
-  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
-  color:var(--purple-light);margin-bottom:12px;
-}
-.section-title{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(26px,3.5vw,40px);
-  font-weight:700;line-height:1.15;
-  margin-bottom:16px;
-}
-.section-sub{font-size:15px;color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:40px;}
-
-/* ── FEATURES GRID ── */
-.features-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:16px;
-}
-.feature-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:24px;
-  transition:border-color 0.2s, transform 0.2s;
-  position:relative;overflow:hidden;
-}
-.feature-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg, transparent, var(--purple), transparent);
-  opacity:0;transition:opacity 0.3s;
-}
-.feature-card:hover{border-color:rgba(124,58,237,0.3);transform:translateY(-2px);}
-.feature-card:hover::before{opacity:1;}
-.feature-icon{font-size:28px;margin-bottom:14px;display:block;}
-.feature-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:800;margin-bottom:8px;}
-.feature-desc{font-size:13px;color:var(--muted);line-height:1.6;}
-
-/* ── MINDSPACE HIGHLIGHT ── */
-.mindspace-block{
-  background:linear-gradient(135deg, rgba(124,58,237,0.1), rgba(16,185,129,0.05));
-  border:1px solid rgba(124,58,237,0.2);
-  border-radius:24px;
-  padding:48px 40px;
-  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
-  margin-top:48px;
-}
-@media(max-width:640px){.mindspace-block{grid-template-columns:1fr;gap:32px;padding:32px 24px;}}
-.mindspace-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);
-  border-radius:50px;padding:6px 14px;font-size:11px;font-weight:700;
-  color:var(--purple-light);letter-spacing:1px;text-transform:uppercase;
-  margin-bottom:16px;
-}
-.mindspace-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
-.mindspace-list li{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:14px;color:var(--muted);line-height:1.5;
-}
-.mindspace-list li span:first-child{font-size:18px;flex-shrink:0;}
-.mindspace-list li strong{color:var(--text);}
-
-/* ── HELPLINES ── */
-.helplines{
-  background:rgba(220,38,38,0.06);
-  border:1px solid rgba(220,38,38,0.2);
-  border-radius:16px;padding:24px;
-}
-.helpline-item{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);
-}
-.helpline-item:last-child{border-bottom:none;}
-.helpline-name{font-size:13px;font-weight:600;color:var(--text);}
-.helpline-num{font-size:13px;font-weight:700;color:#f87171;font-family:'Space Grotesk',sans-serif;}
-
-/* ── COMPARISON TABLE ── */
-.compare-table{width:100%;border-collapse:collapse;border-radius:16px;overflow:hidden;}
-.compare-table th{
-  background:rgba(124,58,237,0.15);
-  padding:16px 20px;font-size:12px;font-weight:700;
-  letter-spacing:1px;text-transform:uppercase;color:var(--purple-light);
-  text-align:left;
-}
-.compare-table th:first-child{color:var(--muted);}
-.compare-table td{
-  padding:14px 20px;font-size:14px;
-  border-bottom:1px solid var(--border);
-  color:var(--muted);
-}
-.compare-table td:first-child{color:var(--text);font-weight:500;}
-.compare-table td.yes{color:#4ade80;font-weight:700;}
-.compare-table td.no{color:#f87171;}
-.compare-table td.us{color:var(--amber);font-weight:700;}
-.compare-table tr:last-child td{border-bottom:none;}
-.compare-table tr:hover td{background:rgba(255,255,255,0.02);}
-
-/* ── CTA SECTION ── */
-.cta-section{
-  text-align:center;
-  background:linear-gradient(135deg, rgba(124,58,237,0.1), rgba(245,158,11,0.05));
-  border:1px solid rgba(124,58,237,0.2);
-  border-radius:32px;
-  padding:80px 40px;
-  margin:0 24px 80px;
-  max-width:900px;
-  margin-left:auto;margin-right:auto;
-  position:relative;overflow:hidden;
-}
-.cta-section::before{
-  content:'🔥';font-size:200px;opacity:0.03;
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  pointer-events:none;
-}
-
-/* ── FOOTER ── */
-footer{
-  border-top:1px solid var(--border);
-  padding:40px 24px;
-  text-align:center;
-  color:var(--muted);font-size:13px;
-}
-footer a{color:var(--purple-light);text-decoration:none;}
-footer a:hover{color:var(--text);}
-.footer-brand{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:22px;font-weight:900;
-  color:var(--text);margin-bottom:8px;
-}
-.footer-brand span{color:var(--amber);}
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(24px);}
-  to{opacity:1;transform:translateY(0);}
-}
-.reveal{opacity:1;transform:none;}
-.reveal.visible{opacity:1;transform:none;}
-.reveal-delay-1{transition-delay:0;}
-.reveal-delay-2{transition-delay:0;}
-.reveal-delay-3{transition-delay:0;}
-
-/* ── COUNTDOWN ── */
-.countdown{
-  display:flex;gap:16px;justify-content:center;
-  margin:32px 0;flex-wrap:wrap;
-}
-.cd-box{
-  background:#7C3AED;border:1px solid rgba(124,58,237,0.6);
-  border-radius:14px;padding:16px 20px;min-width:70px;text-align:center;
-}
-.cd-val{
-  font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:900;
-  color:#fff;line-height:1;
-}
-.cd-label{font-size:10px;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
-
-/* ── LIGHT MODE OVERRIDES ── */
-body.light-mode nav{background:rgba(238,242,255,0.92);border-bottom:1px solid rgba(99,102,241,0.15);backdrop-filter:blur(20px);}
-body.light-mode .hero-glow{background:radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);}
-body.light-mode .stat-val{color:var(--amber);}
-body.light-mode .cd-val{color:#fff;}
-body.light-mode .cd-box{background:#7C3AED;border:1px solid rgba(124,58,237,0.6);}
-body.light-mode .feature-card{background:rgba(255,255,255,0.8);border:1px solid rgba(99,102,241,0.15);box-shadow:0 2px 12px rgba(99,102,241,0.08);}
-body.light-mode .feature-title{color:#1C1917;}
-body.light-mode .feature-desc{color:#57534E;}
-body.light-mode .compare-wrap{border:1px solid rgba(124,58,237,0.2);}
-body.light-mode .cta-section{background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(245,158,11,0.04));}
-body.light-mode footer{background:var(--bg2);}
-body.light-mode h1 .accent{-webkit-text-stroke:2px var(--purple);}
-body.light-mode .section-title{color:#1F1535;}
-body.light-mode .section-sub{color:#4B5563;}
-body.light-mode .exam-badge{background:rgba(217,119,6,0.1);border:1px solid rgba(217,119,6,0.3);}
-body.light-mode .stats-bar{background:rgba(224,231,255,0.8);}
-body.light-mode .stat-label{color:#78716C;}
-body.light-mode .nav-logo{color:#1C1917;}
-body.light-mode [style*="color:#7C3AED"]{color:#5B21B6 !important;}
-body.light-mode [style*="color:#DC2626"]{color:#991B1B !important;}
-body.light-mode [style*="color:#D97706"]{color:#92400E !important;}
-body.light-mode [style*="color:#059669"]{color:#065F46 !important;}
-body.light-mode [style*="color:#6B7280"]{color:#374151 !important;}
-body.light-mode table span[style*="border-radius:20px"]{filter:saturate(1.3);}
-body.light-mode .hero-sub{color:#374151;}
-body.light-mode .hero-note{color:#78716C;}
-
-/* ── MOBILE ── */
-@media(max-width:480px){
-  h1{letter-spacing:-1px;}
-  .stats-bar{flex-direction:column;}
-  .stat-item{border-right:none;border-bottom:1px solid var(--border);}
-  .stat-item:last-child{border-bottom:none;}
-  .compare-table th:nth-child(3),.compare-table td:nth-child(3){display:none;}
-}
-
-/* ── PLAY STORE BUTTON (added) ── */
-.btn-play{background:#01875f !important;color:#fff !important;border:1px solid #01875f !important;box-shadow:0 6px 20px rgba(1,135,95,0.28);}
-.btn-play:hover{background:#016b4c !important;color:#fff !important;transform:translateY(-2px);}
-
-/* ── HEADER + TAGLINE STRIP (added) ── */
-#site-header{position:fixed;top:0;left:0;right:0;z-index:100;}
-#site-header nav{position:static;}
-.tagline-strip{
-  background:linear-gradient(90deg,var(--purple),var(--amber));
-  color:#fff;text-align:center;
-  font-size:12.5px;font-weight:600;letter-spacing:0.2px;
-  padding:7px 16px;line-height:1.55;
-}
-.tagline-strip a{color:#fff;text-decoration:underline;text-underline-offset:2px;font-weight:700;}
-.tagline-strip .sep{opacity:0.55;margin:0 7px;}
-.tagline-strip .pd{font-family:'Space Grotesk',sans-serif;font-weight:800;white-space:nowrap;}
-@media(max-width:600px){.tagline-strip{font-size:11px;padding:6px 12px;}.tagline-strip .sep{margin:0 5px;}}
-
-/* ── MOBILE RESPONSIVE (added) ── */
-@media(max-width:600px){
-  nav{padding:12px 16px;gap:8px;}
-  .nav-logo{font-size:16px;gap:6px;}
-  .nav-logo img{width:28px;height:28px;}
-  nav > div{gap:6px;}
-  .nav-cta{padding:8px 12px;font-size:12px;}
-  .hero{padding:118px 18px 56px;}
-  .hero img{width:84px;height:84px;}
-  section{padding:56px 18px;}
-  .cta-section{padding:48px 22px;margin:0 16px 56px;border-radius:24px;}
-  .features-grid{grid-template-columns:1fr;}
-  #splash-text,#splash-sub{white-space:normal;padding:0 18px;line-height:1.3;}
-  .about-grid{grid-template-columns:1fr !important;}
-  div[style*="flex:0 0 280px"]{flex:0 0 100% !important;max-width:100% !important;}
-  .modal-box{padding:24px 20px;border-radius:18px;}
-}
-@media(max-width:380px){
-  .nav-cta{padding:7px 10px;font-size:11px;}
-  .nav-logo,.nav-logo span{font-size:15px;}
-  .cd-box,#countdown-wrap > div{min-width:62px !important;padding:12px 14px !important;}
-}
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } .btn { transition: none; } }
 </style>
 </head>
-<body class="light-mode">
+<body>
+<div class="wrap">
 
-<!-- ANNOUNCEMENT BANNER -->
-<a href="https://play.google.com/store/apps/details?id=com.phoddenge.neet" target="_blank" style="display:block;text-decoration:none;background:linear-gradient(90deg,#1a73e8,#0d47a1);color:#fff;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:0.3px;overflow:hidden;position:relative;">
-  <div style="display:inline-block;white-space:nowrap;animation:marquee 22s linear infinite;">
-    🔥 NEET Phod Denge is LIVE on Play Store! &nbsp;·&nbsp; 100% FREE &nbsp;·&nbsp; 16,000+ Questions &nbsp;·&nbsp; Built by Students, For Students &nbsp;·&nbsp; ⬇️ Download Now — Tap Here 🚀 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-    🔥 NEET Phod Denge is LIVE on Play Store! &nbsp;·&nbsp; 100% FREE &nbsp;·&nbsp; 16,000+ Questions &nbsp;·&nbsp; Built by Students, For Students &nbsp;·&nbsp; ⬇️ Download Now — Tap Here 🚀
-  </div>
-</a>
-<style>
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-</style>
-
-<!-- SPLASH SCREEN -->
-<div id="splash" style="
-  position:fixed;top:0;left:0;right:0;bottom:0;
-  background:#0a0a1a;
-  z-index:9999;
-  display:flex;align-items:center;justify-content:center;
-  pointer-events:none;
-">
-  <!-- Glow rings -->
-  <div id="splash-ring1" style="
-    position:absolute;width:300px;height:300px;border-radius:50%;
-    border:1px solid rgba(124,58,237,0.3);
-    opacity:0;transform:scale(0.5);
-  "></div>
-  <div id="splash-ring2" style="
-    position:absolute;width:500px;height:500px;border-radius:50%;
-    border:1px solid rgba(124,58,237,0.15);
-    opacity:0;transform:scale(0.5);
-  "></div>
-  <!-- Icon -->
-  <img id="splash-icon" src="logo.png"
-    style="
-      width:120px;height:120px;border-radius:28px;
-      opacity:0;transform:scale(0.3);
-      box-shadow:0 0 60px rgba(124,58,237,0.6), 0 0 120px rgba(124,58,237,0.3);
-      position:relative;z-index:1;
-    "
-  />
-  <!-- Tagline -->
-  <div id="splash-text" style="
-    position:absolute;
-    top:65%;
-    left:50%;transform:translateX(-50%);
-    text-align:center;
-    width:100%;
-    font-family:'Space Grotesk',sans-serif;
-    font-size:clamp(22px,5vw,36px);font-weight:900;
-    color:rgba(255,255,255,0);
-    letter-spacing:2px;
-    transition:color 0.6s ease;
-    white-space:nowrap;
-  ">Lagey Raho!! Phod Denge!!! 🔥</div>
-  <div id="splash-sub" style="
-    position:absolute;
-    top:74%;
-    left:50%;transform:translateX(-50%);
-    text-align:center;
-    width:100%;
-    font-family:'Plus Jakarta Sans',sans-serif;
-    font-size:clamp(13px,2vw,16px);font-weight:500;
-    color:rgba(255,255,255,0);
-    letter-spacing:1px;
-    transition:color 0.6s ease;
-    white-space:nowrap;
-  ">NEET Phod Denge · Free for every aspirant</div>
-</div>
-
-<script>
-(function() {
-  var icon    = document.getElementById('splash-icon');
-  var ring1   = document.getElementById('splash-ring1');
-  var ring2   = document.getElementById('splash-ring2');
-  var text    = document.getElementById('splash-text');
-  var splash  = document.getElementById('splash');
-
-  // Prevent scroll during splash
-  document.body.style.overflow = 'hidden';
-
-  // Phase 1 — Icon + rings fade in (0ms)
-  setTimeout(function() {
-    icon.style.transition  = 'opacity 0.5s ease, transform 0.6s cubic-bezier(0.34,1.56,0.64,1)';
-    icon.style.opacity     = '1';
-    icon.style.transform   = 'scale(1)';
-
-    ring1.style.transition = 'opacity 0.5s, transform 0.6s ease';
-    ring1.style.opacity    = '1';
-    ring1.style.transform  = 'scale(1)';
-
-    ring2.style.transition = 'opacity 0.5s 0.1s, transform 0.6s 0.1s ease';
-    ring2.style.opacity    = '1';
-    ring2.style.transform  = 'scale(1)';
-  }, 100);
-
-  // Phase 2 — Tagline appears (900ms)
-  setTimeout(function() {
-    text.style.color = 'rgba(255,255,255,0.95)';
-    var sub = document.getElementById('splash-sub');
-    if(sub) sub.style.color = 'rgba(255,255,255,0.5)';
-  }, 900);
-
-  // Phase 3 — Pulse the icon (1400ms)
-  setTimeout(function() {
-    icon.style.transition = 'transform 0.25s ease';
-    icon.style.transform  = 'scale(1.12)';
-  }, 1400);
-  setTimeout(function() {
-    icon.style.transform = 'scale(1)';
-  }, 1650);
-
-  // Phase 4 — Icon flies to nav logo position + splash fades (3200ms)
-  setTimeout(function() {
-    // Get nav logo position
-    var navLogo = document.querySelector('.nav-logo img');
-    var rect    = navLogo ? navLogo.getBoundingClientRect() : {left:24, top:20, width:32, height:32};
-
-    var splashRect = icon.getBoundingClientRect();
-    var tx = (rect.left + rect.width/2) - (splashRect.left + splashRect.width/2);
-    var ty = (rect.top  + rect.height/2) - (splashRect.top  + splashRect.height/2);
-    var scale = rect.width / 120;
-
-    icon.style.transition  = 'transform 0.55s cubic-bezier(0.4,0,0.2,1), opacity 0.3s 0.3s ease';
-    icon.style.transform   = 'translate('+tx+'px,'+ty+'px) scale('+scale+')';
-    icon.style.opacity     = '0';
-
-    ring1.style.transition = 'opacity 0.4s, transform 0.4s ease';
-    ring1.style.opacity    = '0';
-    ring1.style.transform  = 'scale(2)';
-
-    ring2.style.transition = 'opacity 0.4s 0.05s, transform 0.4s 0.05s ease';
-    ring2.style.opacity    = '0';
-    ring2.style.transform  = 'scale(2.5)';
-
-    text.style.color = 'rgba(255,255,255,0)';
-  }, 3200);
-
-  // Phase 5 — Remove splash entirely (4200ms)
-  setTimeout(function() {
-    splash.style.transition = 'opacity 0.5s ease';
-    splash.style.opacity    = '0';
-    document.body.style.overflow = '';
-  }, 4000);
-
-  setTimeout(function() {
-    splash.style.display = 'none';
-  }, 4500);
-
-})();
-</script>
-
-
-<header id="site-header">
-<!-- NAV -->
-<nav>
-  <a href="/" class="nav-logo"><img src="logo.png" alt="Phod Denge" style="width:32px;height:32px;border-radius:8px;"/>Phod <span>Denge</span> 🔥</a>
-  <div style="display:flex;align-items:center;gap:10px;">
-    <a href="https://play.google.com/store/apps/details?id=com.phoddenge.neet" target="_blank" class="nav-cta" style="background:#01875f;">▶ Play Store</a>
-    <a href="https://neet2026.phoddenge.com" target="_blank" class="nav-cta">Open App →</a>
-  </div>
-</nav>
-<!-- Disclaimer -->
-<div style="background:rgba(99,102,241,0.08);border-bottom:1px solid rgba(99,102,241,0.15);padding:10px 24px;text-align:center;">
-  <p style="font-size:11px;color:rgba(255,255,255,0.55);margin:0;">⚠️ This is an independent third-party exam preparation app. It is not affiliated with, endorsed by, or associated with NTA (National Testing Agency) or any government body conducting the NEET examination. For official information visit <a href="https://neet.nta.nic.in" target="_blank" style="color:#818cf8;">neet.nta.nic.in</a></p>
-</div>
-<!-- TAGLINE STRIP (below nav) -->
-<div class="tagline-strip">
-  💛 For the students, by the students
-  <span class="sep">·</span> Got an idea? <a href="mailto:phoddenge.team@gmail.com?subject=Feature%20suggestion%20for%20Phod%20Denge">Send feedback</a> for new features
-  <span class="sep">·</span> The app is completely free
-  <span class="sep">·</span> <span class="pd">Lagey Raho.. Phod Denge NEET 🔥</span>
-</div>
-</header>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-
-  <div class="exam-badge">
-    <span class="dot"></span>
-    NEET Phod Denge · Free for All Aspirants
+  <div class="top">
+    <a class="brand" href="/"><img src="assets/phoddenge-icon.png" alt="" width="38" height="38"/>Phod Denge</a>
+    <div class="maker">Study apps by Maya Analytics</div>
   </div>
 
-  <img src="logo.png" alt="NEET Phod Denge" style="width:100px;height:100px;border-radius:22px;margin-bottom:24px;box-shadow:0 8px 32px rgba(13,21,53,0.5);animation:fadeUp 0.6s ease both;"/>
-
-  <h1>
-    Phod <span class="fire">Denge</span><br/>
-    <span class="accent">NEET</span>
-  </h1>
-
-  <p class="hero-sub">
-    The <strong>free</strong> exam prep app built for India's 25 lakh NEET aspirants.<br/>
-    16,000+ questions · 38 year PYQs · MindSpace wellness · Lightning fast.
-  </p>
-
-
-
-  <div class="cta-group">
-    <a href="https://neet2026.phoddenge.com" target="_blank" class="btn-primary">
-      <span>🌐</span> Open App — Free
-    </a>
-    <a href="https://play.google.com/store/apps/details?id=com.phoddenge.neet" target="_blank" class="btn-secondary btn-play">
-      <span>📱</span> Download on Play Store
-    </a>
-  </div>
-
-  <p class="hero-note">No download needed · Works in any browser · Free for all aspirants</p>
-
-
-  <!-- ── LMR BANNER inside hero ── -->
-  <div style="
-    margin-top:28px;
-    width:100%;max-width:640px;
-    background:linear-gradient(135deg,#1e1b4b 0%,#14532d 50%,#1e1b4b 100%);
-    border:2px solid rgba(250,204,21,0.5);
-    border-radius:18px;padding:20px 22px;
-    text-align:center;
-    box-shadow:0 8px 32px rgba(124,58,237,0.3);
-    animation:fadeUp 0.6s 0.4s ease both;
-  ">
-    <!-- Top strip -->
-    <div style="
-      background:linear-gradient(90deg,#7c3aed,#f59e0b);
-      border-radius:10px;padding:8px 16px;
-      margin-bottom:14px;
-    ">
-      <div style="font-size:13px;font-weight:800;color:#fff;">
-        🔥 NEET Phod Denge — Free Exam Prep for All Aspirants!
-      </div>
-    </div>
-
-    <div style="font-size:11px;font-weight:700;color:#fbbf24;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">
-      🆕 Just Released — Free for All Students
-    </div>
-    <div style="font-size:17px;font-weight:900;color:#fff;margin-bottom:12px;">
-      📖 Last Moment Revision — Physics · Chemistry · Biology
-    </div>
-
-    <!-- Subject pills -->
-    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;">
-      <span style="background:rgba(99,102,241,0.3);border:1px solid #818cf8;border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;color:#a5b4fc;">⚡ Physics — 19 units</span>
-      <span style="background:rgba(16,185,129,0.3);border:1px solid #34d399;border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;color:#6ee7b7;">🧪 Chemistry</span>
-      <span style="background:rgba(245,158,11,0.3);border:1px solid #fbbf24;border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;color:#fcd34d;">🌿 Biology — 10 units</span>
-    </div>
-
-    <a href="https://neet2026.phoddenge.com" target="_blank" style="
-      display:inline-flex;align-items:center;gap:8px;
-      background:#4ade80;color:#000;text-decoration:none;
-      border-radius:10px;padding:12px 28px;
-      font-size:14px;font-weight:900;
-      font-family:'Plus Jakarta Sans',sans-serif;
-    ">
-      📥 Download Free LMRs Now
-    </a>
-    <div style="font-size:11px;color:#4ade80;margin-top:8px;font-weight:600;">
-      ✅ 100% Free · No Signup · Full PDFs for All Students
-    </div>
-  </div>
-
-
-</div>
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="stat-item reveal">
-    <div class="stat-val">16K+</div>
-    <div class="stat-label">Questions</div>
-  </div>
-  <div class="stat-item reveal reveal-delay-1">
-    <div class="stat-val">38</div>
-    <div class="stat-label">Years PYQs</div>
-  </div>
-  <div class="stat-item reveal reveal-delay-2">
-    <div class="stat-val">3,520</div>
-    <div class="stat-label">Flashcards</div>
-  </div>
-  <div class="stat-item reveal reveal-delay-3">
-    <div class="stat-val">Free</div>
-    <div class="stat-label">Questions</div>
-  </div>
-</div>
-
-<!-- COUNTDOWN -->
-<section style="text-align:center;padding:40px 24px 20px;">
-  <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B5CF6;margin-bottom:16px;">⏳ Time Remaining</div>
-  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;" id="countdown-wrap">
-    <div style="background:#7C3AED;border-radius:14px;padding:16px 20px;min-width:72px;text-align:center;">
-      <div style="font-size:32px;font-weight:700;color:#fff;line-height:1;font-family:'Space Grotesk',sans-serif;" id="c-days">17</div>
-      <div style="font-size:9px;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:1px;margin-top:6px;">Days</div>
-    </div>
-    <div style="background:#7C3AED;border-radius:14px;padding:16px 20px;min-width:72px;text-align:center;">
-      <div style="font-size:32px;font-weight:700;color:#fff;line-height:1;font-family:'Space Grotesk',sans-serif;" id="c-hours">11</div>
-      <div style="font-size:9px;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:1px;margin-top:6px;">Hours</div>
-    </div>
-    <div style="background:#7C3AED;border-radius:14px;padding:16px 20px;min-width:72px;text-align:center;">
-      <div style="font-size:32px;font-weight:700;color:#fff;line-height:1;font-family:'Space Grotesk',sans-serif;" id="c-mins">09</div>
-      <div style="font-size:9px;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:1px;margin-top:6px;">Minutes</div>
-    </div>
-    <div style="background:#7C3AED;border-radius:14px;padding:16px 20px;min-width:72px;text-align:center;">
-      <div style="font-size:32px;font-weight:700;color:#fff;line-height:1;font-family:'Space Grotesk',sans-serif;" id="c-secs">00</div>
-      <div style="font-size:9px;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:1px;margin-top:6px;">Seconds</div>
-    </div>
-  </div>
-  <p style="color:var(--muted);font-size:13px;">NEET Phod Denge · Free for All Aspirants</p>
-</section>
-
-<script>
-(function() {
-  var exam = new Date('2026-06-21T08:30:00Z');
-  function tick() {
-    var now = new Date();
-    var diff = exam - now;
-    if (diff <= 0) {
-      document.getElementById('countdown-wrap').innerHTML = '<div style="font-size:18px;font-weight:700;color:#4ade80;">🎉 Exam Day! All the Best!</div>';
-      return;
-    }
-    var d = Math.floor(diff / 86400000);
-    var h = Math.floor((diff % 86400000) / 3600000);
-    var m = Math.floor((diff % 3600000) / 60000);
-    var s = Math.floor((diff % 60000) / 1000);
-    var cd = document.getElementById('c-days');
-    var ch = document.getElementById('c-hours');
-    var cm = document.getElementById('c-mins');
-    var cs = document.getElementById('c-secs');
-    if(cd) cd.textContent = String(d).padStart(2,'0');
-    if(ch) ch.textContent = String(h).padStart(2,'0');
-    if(cm) cm.textContent = String(m).padStart(2,'0');
-    if(cs) cs.textContent = String(s).padStart(2,'0');
-  }
-  tick();
-  setInterval(tick, 1000);
-})();
-</script>
-
-<!-- FEATURES -->
-<section>
-  <div class="section-tag reveal">What's inside</div>
-  <h2 class="section-title reveal">Everything you need.<br/>Nothing you don't.</h2>
-  <p class="section-sub reveal"></p>
-
-  <div class="features-grid">
-    <div class="feature-card reveal">
-      <span class="feature-icon">📚</span>
-      <div class="feature-title">16,380 Questions</div>
-      <div class="feature-desc">Practice MCQs + 30+ years of PYQs across Physics, Chemistry and Biology. Clean, verified, diagram-free.</div>
-    </div>
-    <div class="feature-card reveal reveal-delay-1">
-      <span class="feature-icon">🎯</span>
-      <div class="feature-title">AI-Weighted Mock Tests</div>
-      <div class="feature-desc">Full 180Q/3hr NTA-style mocks or subject-wise tests. Questions weighted by frequency algorithm — mirrors real NEET patterns.</div>
-    </div>
-    <div class="feature-card reveal reveal-delay-2">
-      <span class="feature-icon">📊</span>
-      <div class="feature-title">Rank Predictor</div>
-      <div class="feature-desc">Enter your score → get predicted All India Rank, percentile and college admission zone based on real NTA 2025 data.</div>
-    </div>
-    <div class="feature-card reveal">
-      <span class="feature-icon">⚡</span>
-      <div class="feature-title">Adaptive Practice</div>
-      <div class="feature-desc">The app tracks your weak units automatically. Focus Zone shows exactly what to practice next. Personalised for every student.</div>
-    </div>
-    <div class="feature-card reveal reveal-delay-1">
-      <span class="feature-icon">🃏</span>
-      <div class="feature-title">3,520 Flashcards</div>
-      <div class="feature-desc">Rapid revision cards for every unit. Swipeable, saveable, subject-wise. Perfect for the final sprint before exam day.</div>
-    </div>
-    <div class="feature-card reveal reveal-delay-2">
-      <span class="feature-icon">📖</span>
-      <div class="feature-title">NCERT Summaries</div>
-      <div class="feature-desc">Complete chapter summaries for all Physics, Chemistry and Biology units. Saves hours of note-making.</div>
-    </div>
-    <div class="feature-card reveal" style="border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.04);">
-      <span class="feature-icon">🧠</span>
-      <div class="feature-title">MindSpace</div>
-      <div class="feature-desc">The only NEET app with real mental wellness support. Breathing tool, mood tracker, 160+ motivation cards, and crisis helplines — always free.</div>
-    </div>
-    <div class="feature-card reveal reveal-delay-1">
-      <span class="feature-icon">📡</span>
-      <div class="feature-title">Always Available</div>
-      <div class="feature-desc">Cloud-powered and lightning fast. Questions are always fresh and up to date — works on any device with an internet connection.</div>
-    </div>
-    <div class="feature-card reveal reveal-delay-2" style="border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.05);">
-      <span class="feature-icon">🎁</span>
-      <div class="feature-title">100% Free</div>
-      <div class="feature-desc">Free for all aspirants. No subscription. No credit card. No paywall. Because rank should not depend on how much your family can afford.</div>
-    </div>
-  </div>
-</section>
-
-<!-- MINDSPACE -->
-<section>
-  <div class="section-tag reveal">Mental wellness</div>
-  <h2 class="section-title reveal">Your mind matters<br/>as much as your marks.</h2>
-  <p class="section-sub reveal">25 lakh students appear for NEET. The pressure is real. <strong>Phod Denge is India's first NEET prep app to build mental wellness into its core</strong> — not as an afterthought, but as a commitment.</p>
-
-  <div class="mindspace-block reveal">
+  <section class="hero">
+    <img src="assets/bindaas.webp" alt="Bindaas, the Class 9 Pro mascot, cheering with a magnifying glass and a compass" width="406" height="640"/>
     <div>
-      <div class="mindspace-tag">🧠 MindSpace</div>
-      <ul class="mindspace-list">
-        <li><span>🌬️</span><div><strong>Breathing Tool</strong> — 4 modes including 4-7-8 and Box breathing. Reduces pre-exam panic in 2 minutes.</div></li>
-        <li><span>💡</span><div><strong>60 Affirmation Cards</strong> — Inspired by Kalam, Edison, Curie, Jobs. NEET-contextualised. Swipeable.</div></li>
-        <li><span>🏛️</span><div><strong>100 Stoic Cards</strong> — Marcus Aurelius, Seneca, Epictetus. Ancient wisdom for modern exam pressure.</div></li>
-        <li><span>😊</span><div><strong>Daily Mood Check-in</strong> — Track your emotional state. Spot burnout before it breaks you.</div></li>
-        <li><span>🆘</span><div><strong>Crisis Helplines</strong> — Always free. Always visible. Never paywalled. For when it gets too heavy.</div></li>
-      </ul>
+      <h1><span class="pop">Lagey Raho…</span><span class="pop l2">Phod Denge!</span></h1>
+      <p>Free-to-start study apps for students in India, made so that practice feels like play. Pick your exam and get going.</p>
     </div>
-    <div>
-      <div class="helplines">
-        <div style="font-size:12px;font-weight:700;color:#f87171;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;">🆘 Help Is Here — Always Free</div>
-        <div class="helpline-item"><span class="helpline-name">iCall — TISS (Best for students)</span><span class="helpline-num">9152987821</span></div>
-        <div class="helpline-item"><span class="helpline-name">Tele-MANAS — Govt of India</span><span class="helpline-num">14416</span></div>
-        <div class="helpline-item"><span class="helpline-name">KIRAN — 13 Languages</span><span class="helpline-num">1800-599-0019</span></div>
-        <div class="helpline-item"><span class="helpline-name">Vandrevala Foundation</span><span class="helpline-num">9999666555</span></div>
-        <div class="helpline-item"><span class="helpline-name">AASRA — 24×7</span><span class="helpline-num">9820466726</span></div>
-      </div>
-      <p style="font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5;">Because mental wellness is not a feature — it is a commitment.</p>
+  </section>
+
+  <main>
+    <h2>Our apps</h2>
+    <div class="apps">
+
+      <article class="app c9">
+        <header>
+          <img src="assets/class9pro-icon.png" alt="" width="64" height="64"/>
+          <div>
+            <h3>Class 9 Pro</h3>
+            <span class="state">Live now</span>
+          </div>
+        </header>
+        <p>The whole Class 9 Science book as quizzes, picture flashcards and duels with your friends. Play a little every day and it sticks.</p>
+        <ul>
+          <li>9,000+ questions</li>
+          <li>Picture flashcards</li>
+          <li>Duels</li>
+          <li>Leaderboard</li>
+          <li>Mock tests</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="https://class9pro.phoddenge.com">Open Class 9 Pro</a>
+          <span class="soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+            Google Play: coming soon
+          </span>
+        </div>
+        <p class="fine">Free, with no ads. Works in any phone or computer browser today.</p>
+      </article>
+
+      <article class="app neet">
+        <header>
+          <img src="assets/phoddenge-icon.png" alt="" width="64" height="64"/>
+          <div>
+            <h3>NEET</h3>
+            <span class="state">New version from January 2027</span>
+          </div>
+        </header>
+        <p>NEET 2026 is done. Well played, everyone who sat it. We are rebuilding the app for the next exam, and work starts in January 2027.</p>
+        <p style="margin-top:10px">Until then the 2026 practice app stays open, with past-year papers, mock tests and flashcards.</p>
+        <div class="acts">
+          <a class="btn" href="https://neet2026.phoddenge.com">Open the NEET 2026 app</a>
+        </div>
+        <p class="fine">The Android app is not on Google Play at the moment. Use the web app above.</p>
+      </article>
+
     </div>
-  </div>
-</section>
 
-<!-- COMPARISON -->
-<section>
-  <div class="section-tag reveal">Why Phod Denge</div>
-  <h2 class="section-title reveal">Different by design.</h2>
-  <p class="section-sub reveal">An honest comparison with leading NEET preparation apps in the market.</p>
+    <div class="quiet">
+      <section class="panel">
+        <h2>Who makes these</h2>
+        <p>Phod Denge is the education brand of Maya Analytics, a small software company in India. NEET was our first app. Class 9 Pro is our second.</p>
+        <p>Found a mistake, or want something added? Write to <a href="mailto:phoddenge.team@gmail.com">phoddenge.team@gmail.com</a>.</p>
+      </section>
 
-  <div class="reveal" style="overflow-x:auto;border-radius:20px;border:2px solid rgba(124,58,237,0.3);background:var(--card);">
-    <table style="width:100%;border-collapse:collapse;min-width:560px;">
-      <thead>
-        <tr>
-          <th style="text-align:left;padding:14px 16px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px;border-bottom:2px solid rgba(124,58,237,0.2);width:36%;background:rgba(124,58,237,0.06);">FEATURE</th>
-          <th style="padding:14px 16px;font-size:12px;font-weight:800;color:var(--purple);letter-spacing:1px;border-bottom:2px solid rgba(124,58,237,0.2);background:rgba(124,58,237,0.1);text-align:center;">PHOD DENGE 🔥</th>
-          <th style="padding:14px 16px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px;border-bottom:2px solid rgba(124,58,237,0.2);text-align:center;background:rgba(124,58,237,0.06);">LEADING APPS<br/><span style="font-size:10px;font-weight:400;opacity:0.6;">Popular NEET platforms</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">Price</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">Cost to access full content</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.5);color:#7C3AED;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✓ Free</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.5);color:#D97706;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">~ Limited free tier</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">38 year PYQs</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">1988–2025 verified questions</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.5);color:#7C3AED;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✓ 5,000+ questions</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.5);color:#D97706;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">~ Varies by plan</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">AI-predicted mock test</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">Weighted by 30+yr NTA frequency</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.5);color:#7C3AED;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✓ 180Q NTA pattern</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.5);color:#D97706;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">~ Available</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">Rank predictor</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">Score → AIR using NTA 2025 data</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.5);color:#7C3AED;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✓ Official NTA curve</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.5);color:#D97706;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">~ Generic estimates</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">Fast & reliable</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">Cloud-powered, always up to date</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.5);color:#7C3AED;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✓ Cloud secured</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(220,38,38,0.15);border:1px solid rgba(220,38,38,0.5);color:#DC2626;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✗ Needs internet</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">Mental wellness — MindSpace</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">Breathing, mood, motivation, helplines</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.5);color:#7C3AED;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✓ Built-in, always free</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(220,38,38,0.15);border:1px solid rgba(220,38,38,0.5);color:#DC2626;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✗ Not available</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">Crisis helplines</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">Mental health support — always visible</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.5);color:#7C3AED;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✓ 5 verified helplines</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(220,38,38,0.15);border:1px solid rgba(220,38,38,0.5);color:#DC2626;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✗ Not available</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">Video lectures</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">Concept explanation videos</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(107,114,128,0.15);border:1px solid rgba(107,114,128,0.4);color:#6B7280;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">– Not our scope</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.5);color:#059669;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;">✓ Extensive videos</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">Diagram-based questions</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">Questions with images</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.5);color:#D97706;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">⏳ Coming soon</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.5);color:#059669;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;">✓ Available</span></td>
-        </tr>
-        <tr>
-          <td style="padding:14px 16px;"><span style="color:var(--text);font-size:13px;font-weight:800;">Android app</span><br/><span style="color:var(--muted);font-size:12px;font-weight:500;">Native Play Store app</span></td>
-          <td style="padding:14px 16px;text-align:center;background:rgba(124,58,237,0.04);"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.5);color:#16a34a;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;">✓ Live on Play Store</span></td>
-          <td style="padding:14px 16px;text-align:center;"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.5);color:#059669;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;">✓ Available</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p style="font-size:11px;color:var(--muted);margin-top:16px;text-align:center;padding:0 16px 16px;opacity:0.7;">Comparison based on publicly available information, April 2026. Features of other platforms may vary.</p>
-</section>
-
-
-<!-- ABOUT -->
-<section style="max-width:900px;margin:0 auto;padding:72px 24px;">
-  <div class="section-tag reveal">Our story</div>
-  <h2 class="section-title reveal">Built with purpose.<br/>Driven by love.</h2>
-
-  <!-- Photo + text side by side -->
-  <div style="display:flex;gap:32px;align-items:flex-start;margin-top:40px;flex-wrap:wrap;" class="reveal">
-    <!-- Photo -->
-    <div style="flex:0 0 280px;max-width:300px;">
-      <img src="Dev_viyan_inspiration.jpg" alt="The inspiration behind Phod Denge" style="width:100%;border-radius:16px;"/>
-      <div style="font-size:12px;color:var(--muted);text-align:center;font-style:italic;margin-top:8px;">— The inspiration behind Phod Denge</div>
+      <section class="panel">
+        <h2>Exam stress is real</h2>
+        <p>Talking to someone helps. These helplines in India are free to call.</p>
+        <ul class="lines">
+          <li><span>Tele-MANAS, Government of India</span><a href="tel:14416">14416</a></li>
+          <li><span>KIRAN, in 13 languages</span><a href="tel:18005990019">1800-599-0019</a></li>
+          <li><span>iCall, by TISS</span><a href="tel:9152987821">9152987821</a></li>
+        </ul>
+      </section>
     </div>
-    <!-- Text -->
-    <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:12px;padding-top:8px;">
-      <p style="font-size:15px;color:var(--muted);line-height:1.8;">A specially abled son and his friend taught us that every student learns differently — and that most tools are not built with that in mind. That was the spark.</p>
-      <p style="font-size:16px;font-weight:700;color:var(--text);line-height:1.7;">Every student carries potential that no rank can fully measure. Phod Denge exists so that potential gets wings — to fly freely, fearlessly, and on their own terms.</p>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;">Phod Denge is built for students who want to practise hard, understand deeply, and face the exam with confidence. We do not replace your coaching or textbooks — we sharpen what you already know.</p>
+  </main>
+
+  <footer>
+    <div class="row">
+      <div>© 2026 Maya Analytics. All rights reserved.</div>
+      <nav aria-label="Legal and contact">
+        <a href="https://class9pro.phoddenge.com/?page=privacy">Class 9 Pro privacy</a>
+        <a href="/privacy">NEET app privacy</a>
+        <a href="/terms">NEET app terms</a>
+        <a href="mailto:phoddenge.team@gmail.com">Contact</a>
+      </nav>
     </div>
-  </div>
+    <p>Phod Denge is independent. It is not affiliated with CBSE, NCERT, NTA or any government body. This page has no sign-in, no advertising and no analytics trackers.</p>
+  </footer>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start;margin-top:40px;" class="about-grid reveal">
-    <div style="display:flex;flex-direction:column;gap:16px;">
-      <div style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:16px;padding:24px;">
-        <div style="font-size:24px;margin-bottom:8px;">🎯</div>
-        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px;">Our Mission</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.7;">
-          To build intelligent, data-driven learning products that add real value to students — at a cost every family in India can afford. Knowledge should never be gated by wealth.
-        </p>
-      </div>
-      <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2);border-radius:16px;padding:24px;">
-        <div style="font-size:24px;margin-bottom:8px;">🔬</div>
-        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px;">Our Approach</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.7;">
-          Concept over rote. Understanding over memorisation. We build tools that make a student curious about the subject — not just trained to pass the exam.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- What's coming -->
-  <div style="margin-top:48px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;" class="reveal">
-    <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:16px;">What's coming from Team Phod Denge</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px;">
-      <div style="padding:20px;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:14px;">
-        <div style="font-size:22px;margin-bottom:8px;">🏥</div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">Competitive Exams</div>
-        <div style="font-size:12px;color:var(--muted);">NEET · JEE · UPSC · State PSC</div>
-      </div>
-      <div style="padding:20px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:14px;">
-        <div style="font-size:22px;margin-bottom:8px;">📚</div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">CBSE Classes</div>
-        <div style="font-size:12px;color:var(--muted);">Class 6–12 · Concept-first learning</div>
-      </div>
-      <div style="padding:20px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:14px;">
-        <div style="font-size:22px;margin-bottom:8px;">💰</div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">Financial Literacy</div>
-        <div style="font-size:12px;color:var(--muted);">Personal finance · Markets · Tax</div>
-      </div>
-      <div style="padding:20px;background:rgba(96,165,250,0.08);border:1px solid rgba(96,165,250,0.2);border-radius:14px;">
-        <div style="font-size:22px;margin-bottom:8px;">🧠</div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">Special Needs Tools</div>
-        <div style="font-size:12px;color:var(--muted);">Learning tools for every child</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-@media(max-width:640px){
-  .about-grid{grid-template-columns:1fr !important;}
-}
-</style>
-
-
-
-<!-- CTA -->
-<div class="cta-section reveal">
-  <div class="section-tag" style="justify-content:center;display:flex;">Free for every NEET aspirant</div>
-  <h2 class="section-title" style="margin-bottom:12px;">Lagey Raho!!<br/>Phod Denge!!! 🔥</h2>
-  <p style="color:var(--muted);font-size:16px;max-width:440px;margin:0 auto 32px;line-height:1.6;">
-    Open it in your browser right now. No download. No credit card. Just 16,000+ questions waiting for you.
-  </p>
-  <div class="cta-group" style="justify-content:center;">
-    <a href="https://neet2026.phoddenge.com" target="_blank" class="btn-primary" style="font-size:17px;padding:18px 36px;">
-      🌐 Open the App — Free
-    </a>
-    <a href="https://play.google.com/store/apps/details?id=com.phoddenge.neet" target="_blank" id="playstore" class="btn-secondary btn-play">
-      📱 Download on Play Store
-    </a>
-  </div>
-  <p style="color:var(--muted);font-size:12px;margin-top:20px;">
-    Free for all aspirants · With love from Team Phod Denge
-  </p>
 </div>
-
-
-
-
-<!-- FOOTER -->
-<footer>
-  <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;">
-    <img src="logo.png" alt="Phod Denge" style="width:40px;height:40px;border-radius:10px;"/>
-    <div class="footer-brand" style="margin-bottom:0;">Phod <span>Denge</span> 🔥</div>
-  </div>
-  <p style="font-size:13px;color:var(--muted);margin-top:12px;margin-bottom:6px;">
-    📩 <a href="mailto:phoddenge.team@gmail.com" style="color:var(--purple-light);text-decoration:none;">phoddenge.team@gmail.com</a>
-  </p>
-  <p style="font-size:12px;margin-top:8px;">
-    <a href="/terms" style="color:var(--purple-light);text-decoration:none;opacity:0.6;cursor:pointer;">Terms of Use</a>
-    &nbsp;·&nbsp;
-    <a href="/privacy" style="color:var(--purple-light);text-decoration:none;opacity:0.6;cursor:pointer;">Privacy Policy</a>
-  </p>
-  <p style="font-size:11px;opacity:0.4;margin-top:8px;">© Phod Denge · phoddenge.com · Lagey Raho!!</p>
-</footer>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// ── Theme toggle ──
-function toggleTheme() {
-  const body = document.body
-  const btn  = document.getElementById('themeToggle')
-  const isLight = body.classList.toggle('light-mode')
-  if (btn) btn.textContent = isLight ? '🌑 Dark' : '🌙 Light'
-  localStorage.setItem('pd_theme', isLight ? 'light' : 'dark')
-}
-// Restore saved theme on load
-window.addEventListener('DOMContentLoaded', function() {
-  const saved = localStorage.getItem('pd_theme')
-  const btn = document.getElementById('themeToggle')
-  if (saved === 'dark') {
-    document.body.classList.remove('light-mode')
-    if (btn) btn.textContent = '🌙 Light'
-  } else {
-    document.body.classList.add('light-mode')
-    if (btn) btn.textContent = '🌑 Dark'
-  }
-})
-
-// Countdown handled inline
-
-<!-- MODALS -->
-<style>
-.modal-overlay{
-  display:none;position:fixed;top:0;left:0;right:0;bottom:0;
-  background:rgba(0,0,0,0.85);z-index:1000;
-  overflow-y:auto;padding:24px 16px;
-}
-.modal-overlay.active{display:flex;align-items:flex-start;justify-content:center;}
-.modal-box{
-  background:#13111F;border:1px solid rgba(124,58,237,0.3);
-  border-radius:24px;padding:32px;max-width:760px;width:100%;
-  margin:auto;position:relative;
-}
-body.light-mode .modal-box{background:#fff;border:1px solid rgba(124,58,237,0.2);}
-.modal-close{
-  position:absolute;top:16px;right:16px;
-  background:rgba(255,255,255,0.08);border:none;border-radius:50%;
-  width:36px;height:36px;font-size:18px;cursor:pointer;
-  color:var(--text);display:flex;align-items:center;justify-content:center;
-}
-.modal-close:hover{background:rgba(255,255,255,0.15);}
-.modal-title{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:22px;font-weight:800;color:var(--text);
-  margin-bottom:8px;padding-right:40px;
-}
-.modal-sub{font-size:12px;color:var(--muted);margin-bottom:24px;}
-.modal-section{
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius:14px;padding:18px;margin-bottom:12px;
-}
-body.light-mode .modal-section{background:rgba(0,0,0,0.03);border:1px solid rgba(0,0,0,0.08);}
-.modal-section h3{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;
-}
-.modal-section p{font-size:13px;color:var(--muted);line-height:1.8;}
-.modal-section p+p{margin-top:6px;}
-</style>
-
-<!-- TERMS MODAL -->
-<div class="modal-overlay" id="terms-modal" onclick="closeModalOutside(event,'terms-modal')">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal('terms-modal')">✕</button>
-    <div class="modal-title">📋 Terms of Use</div>
-    <div class="modal-sub">Last updated: June 2026</div>
-    <div class="modal-section">
-      <h3>1. Acceptance of Terms</h3>
-      <p>By accessing or using the Phod Denge application at neet2026.phoddenge.com or any associated website, you agree to be bound by these Terms of Use. If you do not agree, please do not use our services.</p>
-    </div>
-    <div class="modal-section">
-      <h3>2. Intellectual Property</h3>
-      <p>All content on this platform — including questions, explanations, summaries, flashcards, affirmation cards, Stoic cards, source code, and design — is the exclusive intellectual property of Phod Denge. All rights reserved.</p>
-      <p>You may not copy, reproduce, redistribute, sell, publish, or create derivative works from any content without prior written permission from Phod Denge.</p>
-    </div>
-    <div class="modal-section">
-      <h3>3. Permitted Use</h3>
-      <p>You may use this application solely for personal, non-commercial educational purposes — specifically to prepare for the NEET examination. Any other use is strictly prohibited.</p>
-    </div>
-    <div class="modal-section">
-      <h3>4. User Data</h3>
-      <p>We collect minimal data — your Google account for authentication and study activity for personalised insights. We do not sell your data to any third party. All data is stored securely on Google Firebase infrastructure.</p>
-    </div>
-    <div class="modal-section">
-      <h3>5. Disclaimer</h3>
-      <p>Phod Denge is a practice and revision tool. It does not replace textbooks, classroom teaching, or professional coaching. We make no guarantee of specific exam outcomes. The rank predictor is based on historical NTA data and is indicative only.</p>
-    </div>
-    <div class="modal-section">
-      <h3>6. Mental Wellness Content</h3>
-      <p>The MindSpace section is provided for general wellness support only. It does not constitute professional mental health advice. If you are in crisis, please contact a qualified mental health professional or call a helpline immediately.</p>
-    </div>
-    <div class="modal-section">
-      <h3>7. Changes to Terms</h3>
-      <p>We reserve the right to update these Terms at any time. Continued use of the platform after changes constitutes acceptance of the revised terms.</p>
-    </div>
-    <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--muted);">
-      Questions? <a href="mailto:phoddenge.team@gmail.com" style="color:var(--purple-light);">phoddenge.team@gmail.com</a>
-      &nbsp;·&nbsp; © 2026 Phod Denge. All rights reserved.
-    </div>
-  </div>
-</div>
-
-<!-- PRIVACY MODAL -->
-<div class="modal-overlay" id="privacy-modal" onclick="closeModalOutside(event,'privacy-modal')">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal('privacy-modal')">✕</button>
-    <div class="modal-title">🔒 Privacy Policy</div>
-    <div class="modal-sub">Last updated: June 2026 · Applies to neet2026.phoddenge.com and the Phod Denge Android app</div>
-    <div class="modal-section">
-      <h3>1. Information We Collect</h3>
-      <p>We collect your Google account name and email address when you sign in. We also collect app usage data — questions attempted, mock test scores, and study sessions — to personalise your experience. We collect crash logs and device identifiers to improve app stability.</p>
-    </div>
-    <div class="modal-section">
-      <h3>2. How We Use Your Information</h3>
-      <p>Your data is used solely to provide and improve the Phod Denge service — to show your progress, generate rank predictions, and personalise practice recommendations. We do not use your data for advertising.</p>
-    </div>
-    <div class="modal-section">
-      <h3>3. Data Sharing</h3>
-      <p>We do not sell, trade, or share your personal data with any third party. Your data is stored securely on Google Firebase infrastructure (asia-south1 region). Firebase is subject to Google's privacy and security standards.</p>
-    </div>
-    <div class="modal-section">
-      <h3>4. Data Retention</h3>
-      <p>Your account data is retained as long as your account is active. You may request deletion of your data at any time by emailing phoddenge.team@gmail.com. We will delete your data within 30 days of your request.</p>
-    </div>
-    <div class="modal-section">
-      <h3>5. Children's Privacy</h3>
-      <p>Phod Denge is intended for users aged 13 and above. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us with personal information, please contact us immediately.</p>
-    </div>
-    <div class="modal-section">
-      <h3>6. Security</h3>
-      <p>We use industry-standard security measures including Google Firebase Authentication and HTTPS encryption. However, no method of transmission over the internet is 100% secure.</p>
-    </div>
-    <div class="modal-section">
-      <h3>7. Your Rights</h3>
-      <p>You have the right to access, correct, or delete your personal data at any time. Contact us at phoddenge.team@gmail.com for any data-related requests.</p>
-    </div>
-    <div class="modal-section">
-      <h3>8. Changes to This Policy</h3>
-      <p>We may update this Privacy Policy from time to time. We will notify users of significant changes via the app or email. Continued use of the app after changes constitutes acceptance.</p>
-    </div>
-    <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--muted);">
-      Questions? <a href="mailto:phoddenge.team@gmail.com" style="color:var(--purple-light);">phoddenge.team@gmail.com</a>
-      &nbsp;·&nbsp; © 2026 Phod Denge. All rights reserved.
-    </div>
-  </div>
-</div>
-
-<script>
-function openModal(id) {
-  document.getElementById(id).classList.add('active');
-  document.body.style.overflow = 'hidden';
-  return false;
-}
-function closeModal(id) {
-  document.getElementById(id).classList.remove('active');
-  document.body.style.overflow = '';
-}
-function closeModalOutside(e, id) {
-  if (e.target === document.getElementById(id)) closeModal(id);
-}
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.modal-overlay.active').forEach(function(m) {
-      m.classList.remove('active');
-      document.body.style.overflow = '';
-    });
-  }
-});
-</script>
+</body>
+</html>
