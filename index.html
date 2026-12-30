@@ -122,7 +122,8 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
   .app.c9, .app.neet { transform: none; }
   .btn { width: 100%; }
   .fresh { display: block; }
-  .faces { grid-template-columns: repeat(4, 1fr); margin-bottom: 10px; justify-items: center; }
+  .faces { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 10px; justify-items: center; }
+  .faces span, .faces img { width: 100%; max-width: 66px; height: auto; aspect-ratio: 1; }
   .maker { font-size: 13px; max-width: 9.5em; }
 }
 @media (prefers-reduced-motion: reduce) { .pop { animation: none; } .btn { transition: none; } }
