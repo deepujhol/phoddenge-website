@@ -88,6 +88,14 @@ h2 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 4vw, 
 .soon svg { width: 22px; height: 22px; flex: none; }
 .fine { margin-top: 14px; font-size: 14.5px; font-weight: 600; opacity: .85; }
 
+.fresh { margin-top: 18px; padding: 14px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--navy); color: var(--cream); display: flex; align-items: center; gap: 14px; }
+.fresh p { flex: 1; min-width: 0; font-size: 15.5px; line-height: 1.45; }
+.fresh b { color: var(--gold); }
+.faces { display: grid; grid-template-columns: 66px 66px; gap: 4px; flex: none; }
+.faces span { position: relative; width: 66px; height: 66px; display: block; }
+.faces span::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: var(--gold); }
+.faces img { position: relative; display: block; width: 66px; height: 66px; }
+
 /* quieter sections */
 .quiet { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 56px 0 10px; }
 .panel { background: var(--navy-2); border: 2px solid rgba(245, 241, 230, .28); border-radius: 20px; padding: 22px; }
@@ -113,6 +121,8 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
   .app.neet { margin-top: 0; }
   .app.c9, .app.neet { transform: none; }
   .btn { width: 100%; }
+  .fresh { display: block; }
+  .faces { grid-template-columns: repeat(4, 1fr); margin-bottom: 10px; justify-items: center; }
   .maker { font-size: 13px; max-width: 9.5em; }
 }
 @media (prefers-reduced-motion: reduce) { .pop { animation: none; } .btn { transition: none; } }
@@ -140,20 +150,30 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
 
       <article class="app c9">
         <header>
-          <img src="assets/class9pro-icon.png" alt="" width="64" height="64"/>
+          <img src="assets/class9pro-icon-9.png" alt="" width="64" height="64"/>
           <div>
             <h3>Class 9 Pro</h3>
             <span class="state">Live now</span>
           </div>
         </header>
-        <p>The whole Class 9 Science book as quizzes, picture flashcards and duels with your friends. Play a little every day and it sticks.</p>
+        <p>The whole Class 9 Science book as notes, quizzes, picture flashcards and duels with your friends. Play a little every day and it sticks.</p>
         <ul>
           <li>9,000+ questions</li>
+          <li>Revision notes with drawings</li>
           <li>Picture flashcards</li>
           <li>Duels</li>
           <li>Leaderboard</li>
           <li>Mock tests</li>
         </ul>
+        <div class="fresh">
+          <div class="faces" aria-hidden="true">
+            <span><img src="assets/frame-rare_04.webp" alt="" width="66" height="66"/></span>
+            <span><img src="assets/frame-legendary_01.webp" alt="" width="66" height="66"/></span>
+            <span><img src="assets/frame-mythic_01.webp" alt="" width="66" height="66"/></span>
+            <span><img src="assets/frame-mythic_02.webp" alt="" width="66" height="66"/></span>
+          </div>
+          <p><b>New: profile frames.</b> 37 frames for your profile picture. You cannot buy them. You earn them by studying.</p>
+        </div>
         <div class="acts">
           <a class="btn" href="https://class9pro.phoddenge.com">Open Class 9 Pro</a>
           <span class="soon">
@@ -194,7 +214,7 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
         <p>Talking to someone helps. These helplines in India are free to call.</p>
         <ul class="lines">
           <li><span>Tele-MANAS, Government of India</span><a href="tel:14416">14416</a></li>
-          <li><span>KIRAN, in 13 languages</span><a href="tel:18005990019">1800-599-0019</a></li>
+          <li><span>Tele-MANAS, second number</span><a href="tel:18008914416">1800-891-4416</a></li>
           <li><span>iCall, by TISS</span><a href="tel:9152987821">9152987821</a></li>
         </ul>
       </section>
