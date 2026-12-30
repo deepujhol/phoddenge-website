@@ -4,9 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>Phod Denge: study apps by Maya Analytics</title>
-<meta name="description" content="Phod Denge is the education brand of Maya Analytics. Class 9 Pro for Class 9 Science is live. The NEET app is being rebuilt for 2027."/>
+<meta name="description" content="Phod Denge is the education brand of Maya Analytics. Class 9 Pro and Class 10 Pro for Science are live. The NEET app is being rebuilt for 2027."/>
 <meta property="og:title" content="Phod Denge: study apps by Maya Analytics"/>
-<meta property="og:description" content="Class 9 Pro for Class 9 Science is live. The NEET app is being rebuilt for 2027."/>
+<meta property="og:description" content="Class 9 Pro and Class 10 Pro for Science are live. The NEET app is being rebuilt for 2027."/>
 <meta property="og:url" content="https://phoddenge.com"/>
 <meta property="og:image" content="https://phoddenge.com/logo.png"/>
 <meta name="twitter:card" content="summary"/>
@@ -27,6 +27,7 @@
   --navy-2: #14264D;    /* raised panels */
   --gold: #F4C542;      /* Class 9 Pro, and every main action */
   --cream: #F5F1E6;     /* ink on navy */
+  --mint: #7FE3CF;      /* Class 10 Pro */
   --violet: #6D4AE8;    /* NEET */
   --ink: #111111;       /* ink on gold */
   --display: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -66,15 +67,18 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-of
 
 /* the two apps */
 h2 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 4vw, 36px); line-height: 1.1; margin-bottom: 20px; }
-.apps { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: start; padding-bottom: 14px; }
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 30px; align-items: stretch; padding-bottom: 14px; }
+.app { display: flex; flex-direction: column; min-width: 0; }
+.app .acts { margin-top: auto; padding-top: 20px; }
 .app { position: relative; border: 3px solid var(--cream); border-radius: 26px; padding: 26px 24px 24px; box-shadow: 8px 8px 0 var(--cream); }
 .app.c9 { background: var(--gold); color: var(--ink); transform: rotate(-1deg); }
-.app.neet { background: var(--violet); color: #fff; transform: rotate(.8deg); margin-top: 26px; }
+.app.c10 { background: var(--mint); color: var(--ink); transform: rotate(.8deg); }
+.app.neet { background: var(--violet); color: #fff; grid-column: 1 / -1; }
 .app header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .app header img { width: 64px; height: 64px; border-radius: 16px; border: 2.5px solid currentColor; background: #fff; }
 .app h3 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.4vw, 42px); line-height: 1; }
 .state { display: inline-block; margin-top: 7px; padding: 3px 11px; border-radius: 999px; border: 2px solid currentColor; font-size: 13.5px; font-weight: 700; }
-.app.c9 .state { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+.app.c9 .state, .app.c10 .state { background: var(--ink); color: var(--gold); border-color: var(--ink); }
 .app p { font-size: 17px; font-weight: 500; }
 .app ul { list-style: none; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .app li { padding: 5px 11px; border-radius: 999px; border: 2px solid currentColor; font-size: 14.5px; font-weight: 700; }
@@ -82,16 +86,16 @@ h2 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 4vw, 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 24px; border-radius: 15px; font-family: var(--body); font-size: 18px; font-weight: 800; text-decoration: none; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease; }
 .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-.app.c9 .btn { background: var(--navy); color: var(--cream); }
+.app.c9 .btn, .app.c10 .btn { background: var(--navy); color: var(--cream); }
 .app.neet .btn { background: #fff; color: var(--ink); }
 .soon { display: inline-flex; align-items: center; gap: 9px; min-height: 54px; padding: 0 16px; border-radius: 15px; border: 2.5px dashed currentColor; font-size: 15.5px; font-weight: 700; }
 .soon svg { width: 22px; height: 22px; flex: none; }
 .fine { margin-top: 14px; font-size: 14.5px; font-weight: 600; opacity: .85; }
 
-.fresh { margin-top: 18px; padding: 14px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--navy); color: var(--cream); display: flex; align-items: center; gap: 14px; }
-.fresh p { flex: 1; min-width: 0; font-size: 15.5px; line-height: 1.45; }
+.fresh { grid-column: 1 / -1; padding: 16px 20px; border: 2.5px solid var(--gold); border-radius: 18px; background: var(--navy-2); color: var(--cream); display: flex; align-items: center; gap: 14px; }
+.fresh p { flex: 1; min-width: 0; font-size: 17px; line-height: 1.45; }
 .fresh b { color: var(--gold); }
-.faces { display: grid; grid-template-columns: 66px 66px; gap: 4px; flex: none; }
+.faces { display: grid; grid-template-columns: repeat(4, 66px); gap: 4px; flex: none; }
 .faces span { position: relative; width: 66px; height: 66px; display: block; }
 .faces span::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: var(--gold); }
 .faces img { position: relative; display: block; width: 66px; height: 66px; }
@@ -118,8 +122,7 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
   .hero h1 { font-size: clamp(38px, 11.4vw, 64px); }
   .brand { white-space: nowrap; }
   .apps, .quiet { grid-template-columns: 1fr; }
-  .app.neet { margin-top: 0; }
-  .app.c9, .app.neet { transform: none; }
+  .app.c9, .app.c10 { transform: none; }
   .btn { width: 100%; }
   .fresh { display: block; }
   .faces { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 10px; justify-items: center; }
@@ -166,15 +169,6 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
           <li>Leaderboard</li>
           <li>Mock tests</li>
         </ul>
-        <div class="fresh">
-          <div class="faces" aria-hidden="true">
-            <span><img src="assets/frame-rare_04.webp" alt="" width="66" height="66"/></span>
-            <span><img src="assets/frame-legendary_01.webp" alt="" width="66" height="66"/></span>
-            <span><img src="assets/frame-mythic_01.webp" alt="" width="66" height="66"/></span>
-            <span><img src="assets/frame-mythic_02.webp" alt="" width="66" height="66"/></span>
-          </div>
-          <p><b>New: profile frames.</b> 37 frames for your profile picture. You cannot buy them. You earn them by studying.</p>
-        </div>
         <div class="acts">
           <a class="btn" href="https://class9pro.phoddenge.com">Open Class 9 Pro</a>
           <span class="soon">
@@ -184,6 +178,43 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
         </div>
         <p class="fine">Free, with no ads. Works in any phone or computer browser today.</p>
       </article>
+
+      <article class="app c10">
+        <header>
+          <img src="assets/class10pro-icon.png" alt="" width="64" height="64"/>
+          <div>
+            <h3>Class 10 Pro</h3>
+            <span class="state">Live now</span>
+          </div>
+        </header>
+        <p>All 13 Science chapters, with past board papers and mock tests in the board pattern. Read and practise in English, Hindi or Hinglish.</p>
+        <ul>
+          <li>27 past board papers</li>
+          <li>3,600+ practice questions</li>
+          <li>Mock tests</li>
+          <li>Revision notes</li>
+          <li>Flashcards</li>
+          <li>Duels</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="https://class10pro.phoddenge.com">Open Class 10 Pro</a>
+          <span class="soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+            Google Play: coming soon
+          </span>
+        </div>
+        <p class="fine">Free, with no ads. Works in any phone or computer browser today.</p>
+      </article>
+
+      <div class="fresh">
+          <div class="faces" aria-hidden="true">
+            <span><img src="assets/frame-rare_04.webp" alt="" width="66" height="66"/></span>
+            <span><img src="assets/frame-legendary_01.webp" alt="" width="66" height="66"/></span>
+            <span><img src="assets/frame-mythic_01.webp" alt="" width="66" height="66"/></span>
+            <span><img src="assets/frame-mythic_02.webp" alt="" width="66" height="66"/></span>
+          </div>
+          <p><b>New: profile frames.</b> Now in Class 9 Pro and Class 10 Pro. 37 frames for your profile picture. You cannot buy them. You earn them by studying.</p>
+        </div>
 
       <article class="app neet">
         <header>
@@ -206,7 +237,7 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
     <div class="quiet">
       <section class="panel">
         <h2>Who makes these</h2>
-        <p>Phod Denge is the education brand of Maya Analytics, a small software company in India. NEET was our first app. Class 9 Pro is our second.</p>
+        <p>Phod Denge is the education brand of Maya Analytics, a small software company in India. NEET was our first app, then came Class 9 Pro, and now Class 10 Pro.</p>
         <p>Found a mistake, or want something added? Write to <a href="mailto:phoddenge.team@gmail.com">phoddenge.team@gmail.com</a>.</p>
       </section>
 
