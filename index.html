@@ -115,6 +115,7 @@ h2 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 4vw, 
 .compare thead th:last-child { border-radius: 14px 14px 0 0; }
 .compare .free { display: inline-block; margin: 0 0 9px; padding: 5px 13px 6px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--gold); box-shadow: 3px 3px 0 var(--ink); font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.1; white-space: nowrap; transform: rotate(-3deg); }
 .compare tr:nth-child(even) .free { transform: rotate(2.5deg); }
+.compare .free.no { background: transparent; box-shadow: none; border-style: dashed; transform: none; }
 .compare tfoot th { font-size: 17px; font-weight: 700; vertical-align: middle; }
 .compare tfoot .us { border-radius: 0 0 14px 14px; }
 .compare .zero { font-family: var(--display); font-size: 46px; line-height: 1; }
@@ -253,6 +254,11 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
               <td class="us"><b class="free">Also free</b><span>Full 80-mark papers, as many as you like.</span></td>
             </tr>
             <tr>
+              <th scope="row">Notes, tests and past papers in one place</th>
+              <td><span class="app-name">EduRev Infinity, Class 10</span><strong class="cost">₹699</strong><span>Valid till 31 March 2027. All subjects, with video lessons.</span></td>
+              <td class="us"><b class="free">Free too</b><span>All 13 Science chapters: notes, practice, mock tests and board papers.</span></td>
+            </tr>
+            <tr>
               <th scope="row">Chapter tests</th>
               <td><span class="app-name">LazyTopper Test Series</span><strong class="cost">₹999 + GST</strong><span>130 chapter tests and 50 full papers, Maths and Science. Practice sets and 3 papers a week are free.</span></td>
               <td class="us"><b class="free">Free again</b><span>3,600+ Science questions, marked the moment you answer.</span></td>
@@ -262,8 +268,13 @@ footer p { margin-top: 12px; opacity: .78; max-width: 62em; }
               <td><span class="app-name">Prep10</span><strong class="cost">Not offered</strong><span>English only.</span></td>
               <td class="us"><b class="free">Still free</b><span>Hindi, English and Hinglish.</span></td>
             </tr>
+            <tr>
+              <th scope="row">Live classes</th>
+              <td><span class="app-name">Physics Wallah, Udaan 2.0</span><strong class="cost">₹999</strong><span>For this year’s batch. Live lectures, tests and doubt solving.</span></td>
+              <td class="us"><b class="free no">Not here</b><span>We do not teach live. We are for practice and revision.</span></td>
+            </tr>
           </tbody>
-          <tfoot><tr><th scope="row" colspan="2">What you pay for all of this in Class 10 Pro</th><td class="us"><b class="zero">₹0</b></td></tr></tfoot>
+          <tfoot><tr><th scope="row" colspan="2">What you pay for everything in Class 10 Pro</th><td class="us"><b class="zero">₹0</b></td></tr></tfoot>
         </table>
         <p class="note">Prices and details are from each app's own page on 30 December 2026 and may change. These apps also cover other subjects, and some offer things we do not, such as checking written answers. Class 10 Pro is for Science only. App names belong to their owners. We are not connected with them.</p>
       </section>
